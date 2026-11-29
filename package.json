@@ -12,10 +12,8 @@
     "deploy:setup": "pm2 deploy production setup",
     "deploy:update": "pm2 deploy production update",
     "start": "node target/daemon.js",
-    "test": "TZ=UTC jest --config=jest.config.js",
     "clean": "rm -frv target/api target/bl target/dal target/shared target/support target/tests target/daemon*",
-    "keys": "sed -i -e \"/MEMCACHED_KEY/s/<.*>/$(uuidgen)/\" -e \"/SESSION_KEY/s/<.*>/$(uuidgen)/\" target/.env",
-    "lint": "eslint ./source/**/*.ts"
+    "keys": "sed -i -e \"/MEMCACHED_KEY/s/<.*>/$(uuidgen)/\" -e \"/SESSION_KEY/s/<.*>/$(uuidgen)/\" target/.env"
   },
   "private": true,
   "repository": {
@@ -36,11 +34,11 @@
   "author": "Ilya Denisov",
   "license": "ISC",
   "dependencies": {
-    "argon2": "^0.45.1",
-    "body-parser": "^2.3.0",
-    "connect-memcached": "^4.0.0",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
+    "argon2": "^0.45.2",
+    "body-parser": "^2.4.0",
+    "connect-memcached": "^4.1.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "express-session": "^1.19.0",
     "http-status": "^2.1.0",
     "log4js": "^6.9.1",
@@ -51,29 +49,22 @@
     "passport-local": "^1.0.0",
     "sqlite3": "^6.0.1",
     "timezones.json": "^1.7.2",
-    "uuid": "^14.0.2",
-    "yargs": "^18.1.0"
+    "yargs": "^18.2.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/connect-memcached": "^1.0.3",
-    "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/express-session": "^1.19.0",
-    "@types/jest": "^30.0.0",
-    "@types/luxon": "^3.7.2",
-    "@types/memcached": "^2.2.10",
+    "@types/luxon": "^3.7.6",
     "@types/ms": "^2.1.0",
-    "@types/node": "^26.5.1",
+    "@types/node": "^26.6.11",
     "@types/passport": "^1.0.17",
     "@types/passport-local": "^1.0.38",
     "@types/yargs": "^17.0.35",
-    "eslint": "^10.10.0",
     "typescript": "^7.0.2"
   },
   "allowScripts": {
     "sqlite3@6.0.1": true,
-    "argon2@0.45.1": true,
-    "unrs-resolver@1.12.2": true
+    "argon2@0.45.2": true
   }
 }

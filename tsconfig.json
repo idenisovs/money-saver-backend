@@ -8,7 +8,7 @@
     "rootDir": "./source",
     "noEmitOnError": true,
     "strict": true,
-    "types": ["node", "jest"],
+    "types": ["node"],
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
@@ -19,9 +19,11 @@
     "node_modules",
     "target",
     "tests",
+    "source/**/*.test.ts",
+    "source/**/*.spec.ts",
+    "source/**/__tests__/**",
     "./ecosystem.config.js",
     "./jest.config.js",
-    "./jest.setup.js",
-    "eslint.config.mjs"
+    "./jest.setup.js"
   ]
 }
