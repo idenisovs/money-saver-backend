@@ -4,9 +4,10 @@ import * as properties from './properties';
 import * as auth from './auth';
 import * as users from './users';
 import * as summary from './summary';
+import * as accessTokens from './access-tokens';
 
 const bl = {
-	intervals, payments, properties, auth, users, summary,
+	intervals, payments, properties, auth, users, summary, accessTokens,
 };
 
 export default bl;
