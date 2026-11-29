@@ -8,15 +8,15 @@ import expensesMapper from './expenses-mapper';
 const log = log4js.getLogger('expenses');
 
 const sql = `
-	SELECT 
-		date(p.date) AS date,
-		sum(p.sum) AS sum
-	FROM
-		payments p
-	WHERE
-		p.date >= $from AND p.date <= $till AND userId = $userId
-	GROUP BY 
-		date
+	select
+		date(p.date) as date,
+		sum(p.sum) as sum
+	from payments p
+	where
+		p.date >= $from
+		and p.date <= $till
+		and userId = $userId
+	group by date
 `;
 
 export function getExpensesByIntervalDaily(interval: Interval, user: User): Promise<Expenses[]> {

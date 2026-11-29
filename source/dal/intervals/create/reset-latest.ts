@@ -8,7 +8,11 @@ export default function resetLatestInterval(userId: number): Promise<void> {
 	return new Promise((resolve, reject) => {
 		log.debug('Resetting latest field!');
 
-		const sql = 'UPDATE intervals SET latest = 0 WHERE userId = $userId';
+		const sql = `
+			update intervals
+			set latest = 0
+			where userId = $userId
+		`;
 
 		const params = {
 			$userId: userId,

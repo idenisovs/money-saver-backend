@@ -2,7 +2,12 @@ import { RunResult } from 'sqlite3';
 import db from '../db';
 import { Interval, User } from '../../shared';
 
-const sql = 'DELETE FROM payments WHERE date BETWEEN $start AND $end AND userId = $userId';
+const sql = `
+	delete from payments
+	where
+		date between $start and $end
+		and userId = $userId
+`;
 
 export function deleteByInterval(interval: Interval, user: User): Promise<number> {
 	return new Promise((resolve, reject) => {

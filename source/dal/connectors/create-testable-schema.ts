@@ -11,13 +11,42 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 	const hash2 = await argon2.hash('uBRrv7kyH');
 
 	const sql = {
-		users: 'CREATE TABLE users ( id INTEGER PRIMARY KEY ON CONFLICT ROLLBACK AUTOINCREMENT UNIQUE ON CONFLICT ROLLBACK, login TEXT UNIQUE ON CONFLICT ROLLBACK NOT NULL ON CONFLICT ROLLBACK, password TEXT NOT NULL ON CONFLICT ROLLBACK, email TEXT, timezone NUMERIC NOT NULL ON CONFLICT ROLLBACK DEFAULT (0), language NUMERIC NOT NULL ON CONFLICT ROLLBACK DEFAULT(0), last DATE DEFAULT(0));',
-		intervals: 'CREATE TABLE intervals (id INTEGER PRIMARY KEY AUTOINCREMENT, start DATE NOT NULL ON CONFLICT ROLLBACK, "end" DATE NOT NULL ON CONFLICT ROLLBACK, sum DOUBLE DEFAULT (0), userId TEXT REFERENCES users (id) ON DELETE CASCADE NOT NULL ON CONFLICT ROLLBACK, latest BOOLEAN DEFAULT 0);',
-		payments: 'CREATE TABLE payments (id INTEGER UNIQUE PRIMARY KEY ON CONFLICT ROLLBACK AUTOINCREMENT, time DATETIME NOT NULL ON CONFLICT ROLLBACK DEFAULT (strftime(\'%s\', \'now\') * 1000), date DATE DEFAULT (strftime(\'%Y-%m-%d\', \'now\')), sum DECIMAL NOT NULL ON CONFLICT ROLLBACK, userId TEXT REFERENCES users (id) ON DELETE CASCADE NOT NULL ON CONFLICT ROLLBACK);',
-		createUser: 'INSERT INTO users (login, password, email, timezone, language) '
-			+ 'VALUES '
-			+ `('user1', '${hash1}', 'abc@def.com', 41, 'ru'),`
-			+ `('user2', '${hash2}', 'qwe@rty.com', 42, 'ru')`,
+		users: `
+			create table users (
+				id INTEGER primary key on conflict rollback autoincrement unique on conflict rollback,
+				login TEXT unique on conflict rollback not null on conflict rollback,
+				password TEXT not null on conflict rollback,
+				email TEXT,
+				timezone NUMERIC not null on conflict rollback default (0),
+				language NUMERIC not null on conflict rollback default (0),
+				last DATE default (0)
+			);
+		`,
+		intervals: `
+			create table intervals (
+				id INTEGER primary key autoincrement,
+				start DATE not null on conflict rollback,
+				"end" DATE not null on conflict rollback,
+				sum DOUBLE default (0),
+				userId TEXT references users (id) on delete cascade not null on conflict rollback,
+				latest BOOLEAN default 0
+			);
+		`,
+		payments: `
+			create table payments (
+				id INTEGER unique primary key on conflict rollback autoincrement,
+				time DATETIME not null on conflict rollback default (strftime('%s', 'now') * 1000),
+				date DATE default (strftime('%Y-%m-%d', 'now')),
+				sum DECIMAL not null on conflict rollback,
+				userId TEXT references users (id) on delete cascade not null on conflict rollback
+			);
+		`,
+		createUser: `
+			insert into users (login, password, email, timezone, language)
+			values
+				('user1', '${hash1}', 'abc@def.com', 41, 'ru'),
+				('user2', '${hash2}', 'qwe@rty.com', 42, 'ru')
+		`,
 	};
 
 	return new Promise((resolve) => {

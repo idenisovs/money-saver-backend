@@ -4,13 +4,14 @@ import { Interval, User } from '../../shared';
 import IntervalRecord from './interval-record';
 import intervalMapper from './interval-mapper';
 
-let sql = '';
-sql += 'SELECT id, start, end, sum, latest\n';
-sql += 'FROM intervals\n ';
-sql += 'WHERE\n';
-sql += 'start <= $stamp\n';
-sql += 'AND end >= $stamp\n';
-sql += 'AND userId = $userId';
+const sql = `
+	select id, start, end, sum, latest
+	from intervals
+	where
+		start <= $stamp
+		and end >= $stamp
+		and userId = $userId
+`;
 
 type IntervalQuery = {
   time: number

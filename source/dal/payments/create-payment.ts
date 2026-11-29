@@ -5,7 +5,10 @@ import done from '../done';
 
 const log = log4js.getLogger('create-payment');
 
-const sql = 'INSERT INTO payments (date, sum, userId) VALUES ($date, $sum, $userId)';
+const sql = `
+	insert into payments (date, sum, userId)
+	values ($date, $sum, $userId)
+`;
 
 export function createPayment(payment: Payment, user: User): Promise<void> {
 	log.debug('Creating payment record with sum <%d> and user <%d>!', payment.sum, user.id);

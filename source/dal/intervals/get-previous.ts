@@ -8,14 +8,13 @@ import intervalMapper from './interval-mapper';
 const log = log4js.getLogger('intervals');
 
 const sql = `
-SELECT 
-    id, start, end, sum, latest 
-FROM
-		intervals
-WHERE
-    start < $date
-		AND userId = $userId
-ORDER BY start DESC LIMIT 1`;
+	select id, start, end, sum, latest
+	from intervals
+	where
+		start < $date
+		and userId = $userId
+	order by start desc limit 1
+`;
 
 export function getPrevious(interval: Interval, user: User): Promise<Interval | null> {
 	log.debug('Retrieving interval previous to interval <%d> from user <%d>!', interval.id, user.id);

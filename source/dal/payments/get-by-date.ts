@@ -4,12 +4,14 @@ import done from '../done';
 import { PaymentRecord } from './payment-record';
 import paymentMapper from './payment-mapper';
 
-let sql = '';
-
-sql += 'SELECT id, date, sum, createdAt\n';
-sql += 'FROM payments\n';
-sql += 'WHERE date = $date AND userId = $userId\n';
-sql += 'ORDER BY date ASC, createdAt ASC\n';
+const sql = `
+	select id, date, sum, createdAt
+	from payments
+	where
+		date = $date
+		and userId = $userId
+	order by date, createdAt
+`;
 
 export function getByDate(date: string, user: User): Promise<Payment[]> {
 	return new Promise((resolve, reject) => {

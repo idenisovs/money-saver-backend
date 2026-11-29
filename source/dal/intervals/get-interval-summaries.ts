@@ -10,8 +10,8 @@ const log = log4js.getLogger('intervals');
 const sql = `
 	select id, start, end, sum, days, daily_balance, expenses, average_expenses
 	from interval_summaries
-	where 
-    	userId = $userId
+	where
+		userId = $userId
 		and start <= $till
 		and end >= $from
 `;

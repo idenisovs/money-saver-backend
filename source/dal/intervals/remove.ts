@@ -2,7 +2,12 @@ import { RunResult } from 'sqlite3';
 import db from '../db';
 import { Interval, User } from '../../shared';
 
-const sql = 'DELETE FROM intervals WHERE id = $id AND userId = $userId';
+const sql = `
+	delete from intervals
+	where
+		id = $id
+		and userId = $userId
+`;
 
 export function remove(interval: Interval, user: User): Promise<number> {
 	return new Promise((resolve, reject) => {

@@ -5,11 +5,11 @@ import done from '../done';
 
 const log = log4js.getLogger('get-user-by-name');
 
-let sql = '';
-
-sql += 'SELECT id, login, password, email, timezone, language\n';
-sql += 'FROM users\n';
-sql += 'WHERE login = $username';
+const sql = `
+	select id, login, password, email, timezone, language
+	from users
+	where login = $username
+`;
 
 export function getUserByName(username: string): Promise<User> {
 	return new Promise((resolve, reject) => {

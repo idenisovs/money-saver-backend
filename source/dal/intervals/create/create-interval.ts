@@ -5,7 +5,10 @@ import { Interval, User } from '../../../shared';
 
 const log = log4js.getLogger('create-interval');
 
-const sql = 'INSERT INTO intervals (start, end, sum, userId, latest) VALUES ($start, $end, $sum, $userId, $latest)';
+const sql = `
+	insert into intervals (start, end, sum, userId, latest)
+	values ($start, $end, $sum, $userId, $latest)
+`;
 
 export default function createInterval(interval: Interval, user: User): Promise<number> {
 	return new Promise((resolve, reject) => {

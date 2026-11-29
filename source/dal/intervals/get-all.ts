@@ -4,7 +4,12 @@ import done from '../done';
 import intervalMapper from './interval-mapper';
 import IntervalRecord from './interval-record';
 
-const sql = 'SELECT id, start, end, sum, latest FROM intervals WHERE userId = $userId ORDER BY start DESC';
+const sql = `
+	select id, start, end, sum, latest
+	from intervals
+	where userId = $userId
+	order by start desc
+`;
 
 export function getAll(user: User): Promise<Interval[]> {
 	const { promise, resolve, reject } = Promise.withResolvers<Interval[]>();

@@ -5,9 +5,15 @@ import done from '../done';
 
 const log = log4js.getLogger('properties');
 
-const sql = 'UPDATE users '
-	+ 'SET password = $hash, email = $email, timezone = $timezone, language = $language '
-	+ 'WHERE id = $id';
+const sql = `
+	update users
+	set
+		password = $hash,
+		email = $email,
+		timezone = $timezone,
+		language = $language
+	where id = $id
+`;
 
 export function saveProperties(properties: Properties, user: User): Promise<void> {
 	return new Promise((resolve, reject) => {

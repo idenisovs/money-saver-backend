@@ -3,7 +3,11 @@ import done from '../done';
 
 const db = require('../db').default;
 
-const sql = 'UPDATE users SET last = strftime("%s") * 1000 WHERE id = $userId';
+const sql = `
+	update users
+	set last = strftime("%s") * 1000
+	where id = $userId
+`;
 
 export function saveLoginTime(user: User): Promise<void> {
 	return new Promise((resolve, reject) => {

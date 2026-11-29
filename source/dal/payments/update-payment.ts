@@ -5,7 +5,13 @@ import done from '../done';
 
 const log = log4js.getLogger('update-payment');
 
-const sql = 'UPDATE payments SET sum = $sum WHERE id = $id AND userId = $userId';
+const sql = `
+	update payments
+	set sum = $sum
+	where
+		id = $id
+		and userId = $userId
+`;
 
 export function updatePayment(payment: Payment, user: User): Promise<void> {
 	log.debug('Updating payment <%d> with sum <%d> from user <%d>!', payment.id, payment.sum, user.id);

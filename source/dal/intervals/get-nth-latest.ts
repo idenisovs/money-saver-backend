@@ -4,11 +4,12 @@ import done from '../done';
 import IntervalRecord from './interval-record';
 import intervalMapper from './interval-mapper';
 
-let sql = '';
-sql += 'SELECT id, start, end, sum, latest\n';
-sql += 'FROM intervals\n';
-sql += 'WHERE userId = $userId\n';
-sql += 'ORDER BY start DESC LIMIT $limit';
+const sql = `
+	select id, start, end, sum, latest
+	from intervals
+	where userId = $userId
+	order by start desc limit $limit
+`;
 
 export function getNthLatest(limit: number, user: User): Promise<Interval> {
 	return new Promise((resolve, reject) => {

@@ -7,11 +7,12 @@ import done from '../done';
 
 const log = log4js.getLogger('intervals');
 
-let sql = '';
-sql += 'SELECT id, start, end, sum, latest\n';
-sql += 'FROM intervals\n';
-sql += 'WHERE userId = $userId\n';
-sql += 'ORDER BY start DESC LIMIT 1';
+const sql = `
+	select id, start, end, sum, latest
+	from intervals
+	where userId = $userId
+	order by start desc limit 1
+`;
 
 export function getLatestInterval(user: User): Promise<Interval> {
 	return new Promise((resolve, reject) => {

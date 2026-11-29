@@ -6,13 +6,12 @@ import { Interval, User } from '../../shared';
 const log = log4js.getLogger('expenses');
 
 const sql = `
-	select 
-	    sum(sum) as amount 
-	from payments 
-	where 
-		date >= $from 
-	  and date <= $till 
-	  and userId = $userId
+	select sum(sum) as amount
+	from payments
+	where
+		date >= $from
+		and date <= $till
+		and userId = $userId
 `;
 
 export function getExpensesByIntervalTotal(interval: Interval, user: User): Promise<number> {

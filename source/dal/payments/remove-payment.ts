@@ -5,7 +5,12 @@ import { Payment, User } from '../../shared';
 
 const log = log4js.getLogger('delete-payment');
 
-const sql = 'DELETE FROM payments WHERE id = $id AND userId = $userId';
+const sql = `
+	delete from payments
+	where
+		id = $id
+		and userId = $userId
+`;
 
 export function removePayment(payment: Payment, user: User): Promise<number> {
 	log.debug('Removing payment <%d> from user <%d>!', payment.id, user.id);

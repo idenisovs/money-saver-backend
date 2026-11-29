@@ -4,13 +4,15 @@ import { Payment, User } from '../../shared';
 import { PaymentRecord } from './payment-record';
 import paymentMapper from './payment-mapper';
 
-let sql = '';
-
-sql += 'SELECT date, sum(p.sum) AS sum\n';
-sql += 'FROM intervals i\n';
-sql += 'LEFT OUTER JOIN payments p ON p.date > i.start AND p.date < i.end\n';
-sql += 'WHERE i.id = $id AND p.userId = $userId\n';
-sql += 'GROUP BY date';
+const sql = `
+	select date, sum(p.sum) as sum
+	from intervals i
+	left outer join payments p on p.date > i.start and p.date < i.end
+	where
+		i.id = $id
+		and p.userId = $userId
+	group by date
+`;
 
 export function getByIntervalId(intervalId: number, user: User): Promise<Payment[]> {
 	return new Promise((resolve, reject) => {

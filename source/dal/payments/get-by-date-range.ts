@@ -4,12 +4,14 @@ import db from '../db';
 import { PaymentRecord } from './payment-record';
 import paymentMapper from './payment-mapper';
 
-let sql = '';
-
-sql += 'SELECT id, date, sum, createdAt\n';
-sql += 'FROM payments\n';
-sql += 'WHERE date BETWEEN $from AND $till AND userId = $userId\n';
-sql += 'ORDER BY date ASC, createdAt ASC';
+const sql = `
+	select id, date, sum, createdAt
+	from payments
+	where
+		date between $from and $till
+		and userId = $userId
+	order by date, createdAt
+`;
 
 type DataRange = {
 	from: string,

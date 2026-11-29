@@ -1,7 +1,11 @@
 import db from '../db';
 import done from '../done';
 
-const sql = 'SELECT count(id) AS count FROM users WHERE last >= $last31dayDate';
+const sql = `
+	select count(id) as count
+	from users
+	where last >= $last31dayDate
+`;
 
 export default function getUsersCountByTime(last31dayDate: Date): Promise<{ count: number }> {
 	return new Promise((resolve, reject) => {

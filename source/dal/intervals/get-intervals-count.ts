@@ -1,6 +1,10 @@
 const db = require('../db').default;
 
-const sql = 'SELECT count(id) as intervals FROM intervals WHERE userId = $userId';
+const sql = `
+	select count(id) as intervals
+	from intervals
+	where userId = $userId
+`;
 
 export function getIntervalsCount(userId: number): Promise<number> {
 	return new Promise((resolve, reject) => {

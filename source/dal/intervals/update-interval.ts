@@ -7,15 +7,17 @@ import intervalMapper from './interval-mapper';
 
 const log = log4js.getLogger('update-interval');
 
-const sql = `UPDATE intervals 
-SET 
-    sum = $sum,
-    start = $start,
-    end = $end,
+const sql = `
+	update intervals
+	set
+		sum = $sum,
+		start = $start,
+		end = $end,
 		latest = $latest
-WHERE 
-    id = $id 
-    AND userId = $userId`;
+	where
+		id = $id
+		and userId = $userId
+`;
 
 export function updateInterval(interval: Interval, user: User): Promise<void> {
 	return new Promise((resolve, reject) => {
