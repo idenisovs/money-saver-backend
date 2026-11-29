@@ -4,6 +4,7 @@ import * as properties from './properties';
 import * as users from './users';
 import * as timezones from './timezones';
 import * as expenses from './expenses';
+import * as accessTokens from './access-tokens';
 
 const dal = {
 	intervals,
@@ -12,6 +13,7 @@ const dal = {
 	properties,
 	timezones,
 	expenses,
+	accessTokens,
 };
 
 export default dal;

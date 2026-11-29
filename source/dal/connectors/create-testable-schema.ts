@@ -41,6 +41,16 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 				userId TEXT references users (id) on delete cascade not null on conflict rollback
 			);
 		`,
+		accessTokens: `
+			create table access_tokens (
+				id INTEGER primary key autoincrement,
+				name TEXT not null,
+				token TEXT not null unique,
+				userId INTEGER not null references users (id) on delete cascade,
+				createdAt DATETIME not null default (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+				lastAccessedAt DATETIME
+			);
+		`,
 		createUser: `
 			insert into users (login, password, email, timezone, language)
 			values
@@ -58,6 +68,7 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 			db.run(sql.users, check);
 			db.run(sql.intervals, check);
 			db.run(sql.payments, check);
+			db.run(sql.accessTokens, check);
 			db.run(sql.createUser, done);
 		}
 
