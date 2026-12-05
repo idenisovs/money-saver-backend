@@ -1,16 +1,16 @@
 import { Router } from 'express';
 import log4js from 'log4js';
 
-import intervals from './intervals';
-import payments from './payments';
+import intervalsApi from './intervals';
+import paymentsApi from './payments';
 import authApi from './auth';
-import health from './health';
-import version from './version';
-import users from './users';
-import properties from './properties';
-import timezones from './timezones';
-import summary from './summary';
-import expenses from './expenses';
+import healthApi from './health';
+import versionApi from './version';
+import usersApi from './users';
+import propertiesApi from './properties';
+import timezonesApi from './timezones';
+import summaryApi from './summary';
+import expensesApi from './expenses';
 
 import { auth } from '../support/middleware';
 
@@ -18,16 +18,16 @@ const log = log4js.getLogger('api');
 
 const api = Router();
 
-api.use('/payments', auth, payments);
-api.use('/intervals', auth, intervals);
-api.use('/expenses', auth, expenses);
+api.use('/payments', auth, paymentsApi);
+api.use('/intervals', auth, intervalsApi);
+api.use('/expenses', auth, expensesApi);
 api.use('/auth', authApi);
-api.use('/health', health);
-api.use('/version', version);
-api.use('/summary', auth, summary);
-api.use('/properties', auth, properties);
-api.use('/timezones', timezones);
-api.use('/users', users);
+api.use('/health', healthApi);
+api.use('/version', versionApi);
+api.use('/summary', auth, summaryApi);
+api.use('/properties', auth, propertiesApi);
+api.use('/timezones', timezonesApi);
+api.use('/users', usersApi);
 
 log.debug('API module is up!');
 
