@@ -81,3 +81,7 @@ For example:
 ```bash
 npm run start -- --port 9005 --debug
 ```
+
+## Authentication
+
+Described in [Authentication](./authentication.md) file.
