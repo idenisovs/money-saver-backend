@@ -11,7 +11,7 @@ const sql = `
 	where login = $username
 `;
 
-export function getUserByName(username: string): Promise<User> {
+export function getUserByName(username: string): Promise<User | undefined> {
 	return new Promise((resolve, reject) => {
 		log.debug('Requesting user %s...', username);
 

@@ -1,51 +1,38 @@
-import argon2 from 'argon2';
 import log4js from 'log4js';
+import type { VerifyFunction } from 'passport-local';
+
 import dal from '../../dal';
+import type { User } from '../../shared';
+import verifyCredentials from './verify-credentials';
 
 const log = log4js.getLogger('auth');
 
-export function auth(username: string, password: string, done: Function) {
-	let user: any;
-
+export async function auth(username: string, password: string, done: Parameters<VerifyFunction>[2]): Promise<void> {
 	log.debug('Authorization of user %s...', username);
 
-	dal.users.getByName(username).then(validateUsername);
+	let user: User | null;
 
-	function validateUsername(userRecord: any) {
-		if (!userRecord) {
-			return reject();
-		}
-
-		user = userRecord;
-
-		argon2.verify(user.password, password).then(validatePassword).catch(fail);
-	}
-
-	function validatePassword(passValid: boolean) {
-		if (!passValid) {
-			return reject();
-		}
-
-		log.info('%s successfully authenticated!', username);
-
-		delete user.password;
-
-		done(null, user);
-
-		dal.users.saveLoginTime(user).then(timeSaveDone);
-	}
-
-	function reject() {
-		log.warn('Rejecting user %s with password %s!', username, password);
-		done(null, false, { message: 'Incorrect login or password!' });
-	}
-
-	function timeSaveDone() {
-		log.debug('Done!');
-	}
-
-	function fail(error: Error) {
+	try {
+		user = await verifyCredentials(username, password);
+	} catch (error) {
 		log.error(error);
 		done(error);
+		return;
+	}
+
+	if (!user) {
+		log.warn('Rejecting login for user %s!', username);
+		done(null, false, { message: 'Incorrect login or password!' });
+		return;
+	}
+
+	log.info('%s successfully authenticated!', username);
+
+	done(null, user);
+
+	try {
+		await dal.users.saveLoginTime(user);
+	} catch (error) {
+		log.error('Failed to save login time for user %s!', username, error);
 	}
 }

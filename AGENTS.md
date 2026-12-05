@@ -3,6 +3,7 @@
 ## Code readability
 
 - Keep nesting shallow. Use early returns for error cases and give intermediate values descriptive names when a call would otherwise contain another call or a multiline object literal.
+- Separate control-flow blocks such as `if`/`else`, `try`/`catch`/`finally`, loops, and `switch` statements from surrounding code with a blank line before and after each complete block when adjacent code exists. Keep related clauses within the same block together.
 - Define named types separately for structured data such as database rows. For example, the DAL `properties` module defines `PropertiesRecord` in [properties-record.ts](source/dal/properties/properties-record.ts).
 - Extract callbacks with their own logic into named functions. Reuse an existing helper when it already handles the result correctly.
 - For SQL operations, define the query separately and put bindings in a local `params` variable. Pass `sql` and `params` to the database call, as in [save-properties.ts](source/dal/properties/save-properties.ts).
