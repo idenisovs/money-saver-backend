@@ -2,7 +2,7 @@
 
 The Money Saver backend uses Passport.js to implement its authentication strategies.
 
-## Passport.js setup
+## Setup
 
 ```mermaid
 flowchart TD
@@ -40,3 +40,38 @@ flowchart TD
     c6>On later requests, Passport loads the user from the stored ID and sets req.user]
     c6 --> du
 ```
+
+## The user authentication procedure
+
+Authentication begins when the client sends a `POST` request to `/api/auth`.
+
+The request body must include `username` and `password`, as shown below.
+
+```json
+{
+  "username": "user1",
+  "password": "password1"
+}
+```
+
+The route then passes the request to the `authenticate` middleware.
+
+```mermaid
+flowchart LR
+    req([req])
+    api["/api/auth"]
+    auth[authenticate]
+    comp([completeAuthentication])
+
+    req --POST--> api --> auth
+
+    amw["passport.authenticate('local')"]
+
+    auth -.-> amw
+    amw -.-> auth
+    auth --> comp
+```
+
+The `authenticate` middleware runs Passport’s local strategy, which uses the `auth` function in `auth-local.ts` to verify the user’s credentials. If authentication succeeds, the middleware passes the request to the `completeAuthentication` handler.
+
+The `completeAuthentication` handler sends the authenticated user object as the JSON response body.
