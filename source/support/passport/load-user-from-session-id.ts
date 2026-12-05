@@ -1,7 +1,7 @@
 import { User } from '../../shared';
 import dal from '../../dal';
 
-export default function deserialize(id: number, done: (err: any, user: any) => void) {
+export default function loadUserFromSessionId(id: number, done: (err: any, user: any) => void) {
 	dal.users.getById(id).then(success).catch(error);
 
 	function success(user: User) {
