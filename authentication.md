@@ -30,6 +30,18 @@ flowchart TD
     c4>This module handles username and password authentication]
     c4 --> blls
 
+    bs(Bearer strategy)
+    p --registers--> bs
+
+    c7>The strategy is defined in support/passport/strategies/bearer.ts]
+    c7 --> bs
+
+    blbs[bl/auth/auth-bearer.ts]
+    bs --calls--> blbs
+
+    c8>This module verifies an access token and looks up its user]
+    c8 --> blbs
+
     su[getUserIdForSession]
     p --serializeUser--> su
     c5>After a successful login, Passport stores the user ID in the session]
@@ -72,15 +84,67 @@ flowchart LR
     auth --> comp
 ```
 
-The `authenticate` middleware runs Passport’s local strategy, which uses the `auth` function in `auth-local.ts` to verify the user’s credentials. If authentication succeeds, the middleware passes the request to the `completeAuthentication` handler.
+The `authenticate` middleware runs Passport’s local strategy, which uses the `authLocal` function in `auth-local.ts` to verify the user’s credentials. If authentication succeeds, the middleware passes the request to the `completeAuthentication` handler.
 
 The `completeAuthentication` handler sends the authenticated user object as the JSON response body.
 
+## The access token creation procedure
+
+An authenticated user can send a `POST` request to `/api/access-tokens` using their session cookie. The JSON body must include a non-blank `name`, as shown below.
+
+```json
+{
+  "name": "CLI"
+}
+```
+
+The route uses `userAuth` to check the session and `validateTokenName` to validate and trim the name. An invalid name receives `400 Bad Request`.
+
+The handler generates a random token and stores its SHA-256 hash with the name and the user’s ID. It returns `201 Created` with the token’s ID and its plain value in the JSON body.
+
+```json
+{
+  "id": 1,
+  "token": "<access-token>"
+}
+```
+
+The client saves the token from this response and sends it with later requests.
+
+## The bearer token authentication procedure
+
+The client sends the access token in the `Authorization` header of a request to an endpoint that accepts bearer authentication.
+
+```http
+Authorization: Bearer <access-token>
+```
+
+The `auth` middleware sees the header and calls `bearerAuth`. That middleware runs Passport’s bearer strategy with session creation disabled.
+
+```mermaid
+flowchart LR
+    req([req])
+    auth[auth middleware]
+    bearer[bearerAuth middleware]
+    verify[authBearer]
+    lookup[getByHashedAccessToken]
+    handler([Endpoint handler])
+
+    req --Authorization header--> auth --> bearer
+    bearer --Passport bearer strategy--> verify
+    verify --SHA-256 hash--> lookup
+    lookup --User--> verify
+    verify --Authenticated user--> bearer
+    bearer --Sets req.user--> handler
+```
+
+The `authBearer` function hashes the supplied token and calls `getByHashedAccessToken` to find its owner. If Passport receives a user, it sets `req.user` and passes the request to the endpoint handler. An unknown token receives `401 Unauthorized`.
+
 ## The protection of endpoints
 
-Endpoints that require authentication use the `userAuth` middleware defined in `support/middleware/user-auth-middleware.ts`.
+The `/api/payments`, `/api/intervals`, `/api/expenses`, and `/api/summary` routes use the `auth` middleware defined in `support/middleware/auth-middleware.ts`. Requests with an `Authorization` header go through `bearerAuth`. Requests without the header go through `userAuth`.
 
-The middleware calls Passport’s `req.isAuthenticated()` method. If the user is authenticated, the middleware passes the request to the next handler. Otherwise, it responds with `401 Unauthorized`.
+The `/api/access-tokens` and `/api/properties` routes use `userAuth` directly. This middleware calls Passport’s `req.isAuthenticated()` method. If the user is authenticated, it passes the request to the next handler. Otherwise, it responds with `401 Unauthorized`.
 
 ## The logout procedure
 
