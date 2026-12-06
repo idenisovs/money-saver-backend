@@ -4,15 +4,15 @@ import db from '../db';
 import AccessTokenRecord from './access-token-record';
 
 const sql = `
-	insert into access_tokens (name, token, userId)
-	values ($name, $token, $userId)
+	insert into access_tokens (name, hash, userId)
+	values ($name, $hash, $userId)
 `;
 
-export function create(accessToken: Pick<AccessTokenRecord, 'name' | 'token'>, user: User): Promise<number> {
+export function create(accessToken: Pick<AccessTokenRecord, 'name' | 'hash'>, user: User): Promise<number> {
 	return new Promise((resolve, reject) => {
 		const params = {
 			$name: accessToken.name,
-			$token: accessToken.token,
+			$hash: accessToken.hash,
 			$userId: user.id,
 		};
 

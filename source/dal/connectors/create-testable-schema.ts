@@ -45,7 +45,7 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 			create table access_tokens (
 				id INTEGER primary key autoincrement,
 				name TEXT not null,
-				token TEXT not null unique,
+				hash TEXT not null unique,
 				userId INTEGER not null references users (id) on delete cascade,
 				createdAt DATETIME not null default (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
 				lastAccessedAt DATETIME

@@ -3,7 +3,7 @@ import db from '../db';
 const sql = `
 	select 1
 	from access_tokens
-	where token = $tokenHash
+	where hash = $tokenHash
 `;
 
 export function tokenExists(tokenHash: string): Promise<boolean> {
