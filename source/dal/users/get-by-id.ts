@@ -9,11 +9,12 @@ const sql = `
 `;
 
 export function getById(userId: number): Promise<User> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: userId,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<User>();
+	const params = {
+		$id: userId,
+	};
 
-		db.get(sql, params, done<User>(resolve, reject));
-	});
+	db.get(sql, params, done<User>(resolve, reject));
+
+	return promise;
 }

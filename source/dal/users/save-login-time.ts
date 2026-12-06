@@ -10,11 +10,12 @@ const sql = `
 `;
 
 export function saveLoginTime(user: User): Promise<void> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$userId: user.id,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<void>();
+	const params = {
+		$userId: user.id,
+	};
 
-		db.run(sql, params, done(resolve, reject));
-	});
+	db.run(sql, params, done(resolve, reject));
+
+	return promise;
 }
