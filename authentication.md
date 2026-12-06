@@ -78,19 +78,19 @@ The `completeAuthentication` handler sends the authenticated user object as the 
 
 ## The protection of endpoints
 
-Endpoints that require authentication use the `auth` middleware defined in `support/middleware/auth-middleware.ts`.
+Endpoints that require authentication use the `userAuth` middleware defined in `support/middleware/user-auth-middleware.ts`.
 
 The middleware calls Passport’s `req.isAuthenticated()` method. If the user is authenticated, the middleware passes the request to the next handler. Otherwise, it responds with `401 Unauthorized`.
 
 ## The logout procedure
 
-Logout begins when the client sends a `GET` request to `/api/auth/logout`. The route uses the `auth` middleware to check that the user is authenticated before calling the `logout` handler.
+Logout begins when the client sends a `GET` request to `/api/auth/logout`. The route uses the `userAuth` middleware to check that the user is authenticated before calling the `logout` handler.
 
 ```mermaid
 flowchart TD
     req([req])
     api["/api/auth/logout"]
-    auth[auth middleware]
+    auth[userAuth middleware]
     handler[logout handler]
     passport["req.logout(done)"]
 

@@ -4,7 +4,7 @@ import log4js from 'log4js';
 
 const log = log4js.getLogger('auth');
 
-export function auth(req: Request, res: Response, next: NextFunction) {
+export function userAuth(req: Request, res: Response, next: NextFunction) {
 	if (req.isAuthenticated()) {
 		log.debug('User is authenticated, passing the request!');
 		return next();

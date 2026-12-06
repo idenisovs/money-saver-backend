@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import passport from 'passport';
 
-import { auth as checkAuth } from '../../support/middleware';
+import { userAuth } from '../../support/middleware';
 
 import getUserAuth from './get-user-auth';
 import completeAuthentication from './complete';
@@ -13,6 +13,6 @@ const auth = Router();
 
 auth.get('/', getUserAuth);
 auth.post('/', authenticate, completeAuthentication);
-auth.get('/logout', checkAuth, logout);
+auth.get('/logout', userAuth, logout);
 
 export default auth;
