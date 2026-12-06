@@ -11,6 +11,7 @@ import propertiesApi from './properties';
 import timezonesApi from './timezones';
 import summaryApi from './summary';
 import expensesApi from './expenses';
+import accessTokensApi from './access-tokens';
 
 import { auth, bearer } from '../support/middleware';
 
@@ -22,6 +23,7 @@ api.use('/payments', bearer, auth, paymentsApi);
 api.use('/intervals', bearer, auth, intervalsApi);
 api.use('/expenses', bearer, auth, expensesApi);
 api.use('/auth', authApi);
+api.use('/access-tokens', auth, accessTokensApi);
 api.use('/health', healthApi);
 api.use('/version', versionApi);
 api.use('/summary', bearer, auth, summaryApi);

@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+
 import dal from '../../dal';
 import { User } from '../../shared';
 import { hashToken } from './hash-token';
