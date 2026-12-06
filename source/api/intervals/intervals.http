@@ -55,3 +55,15 @@ Accept: application/json
 
 GET http://localhost:9001/api/intervals/years/2025
 Accept: application/json
+
+### Request data with Bearer token
+
+GET http://localhost:9001/api/intervals
+Authorization: Bearer Icjab_oTUAJa_u77p2pd8GAhIGCGZFNJ-pj5DdpdicA
+Accept: application/json
+
+### Request data with wrong token
+
+GET http://localhost:9001/api/intervals
+Authorization: Bearer Icjab_oTUAJa_u77p2pd8GAhIGCGZFNJ-pj5Ddpdic
+Accept: application/json

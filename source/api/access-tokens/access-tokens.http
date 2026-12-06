@@ -1,0 +1,7 @@
+POST http://localhost:9001/api/access-tokens
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "hello-world"
+}
