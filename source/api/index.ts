@@ -12,19 +12,19 @@ import timezonesApi from './timezones';
 import summaryApi from './summary';
 import expensesApi from './expenses';
 
-import { auth } from '../support/middleware';
+import { auth, bearer } from '../support/middleware';
 
 const log = log4js.getLogger('api');
 
 const api = Router();
 
-api.use('/payments', auth, paymentsApi);
-api.use('/intervals', auth, intervalsApi);
-api.use('/expenses', auth, expensesApi);
+api.use('/payments', bearer, auth, paymentsApi);
+api.use('/intervals', bearer, auth, intervalsApi);
+api.use('/expenses', bearer, auth, expensesApi);
 api.use('/auth', authApi);
 api.use('/health', healthApi);
 api.use('/version', versionApi);
-api.use('/summary', auth, summaryApi);
+api.use('/summary', bearer, auth, summaryApi);
 api.use('/properties', auth, propertiesApi);
 api.use('/timezones', timezonesApi);
 api.use('/users', usersApi);
