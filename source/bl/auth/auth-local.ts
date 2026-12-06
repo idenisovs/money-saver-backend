@@ -7,7 +7,7 @@ import verifyCredentials from './verify-credentials';
 
 const log = log4js.getLogger('auth');
 
-export async function auth(username: string, password: string, done: Parameters<VerifyFunction>[2]): Promise<void> {
+export async function authLocal(username: string, password: string, done: Parameters<VerifyFunction>[2]): Promise<void> {
 	log.debug('Authorization of user %s...', username);
 
 	let user: User | null;

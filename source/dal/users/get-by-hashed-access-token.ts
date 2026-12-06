@@ -1,6 +1,9 @@
+import log4js from 'log4js';
 import db from '../db';
 import { User } from '../../shared';
 import done from '../done';
+
+const log = log4js.getLogger('users');
 
 const sql = `
 	select u.id, u.login, u.email, u.timezone, u.language
@@ -9,7 +12,9 @@ const sql = `
 	where a.hash = $hash
 `;
 
-export function getByAccessToken(hash: string): Promise<User | undefined> {
+export function getByHashedAccessToken(hash: string): Promise<User | undefined> {
+	log.debug('Requesting user by the hashed token!');
+
 	const { promise, resolve, reject } = Promise.withResolvers<User | undefined>();
 	const params = { $hash: hash };
 
