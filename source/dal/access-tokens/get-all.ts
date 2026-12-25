@@ -7,7 +7,7 @@ const sql = `
 	select id, name, hash, createdAt, lastAccessedAt
 	from access_tokens
 	where userId = $userId
-	order by id
+	order by name
 `;
 
 export function getAll(user: User): Promise<AccessTokenRecord[]> {

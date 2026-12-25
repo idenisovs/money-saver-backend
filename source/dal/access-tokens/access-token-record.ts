@@ -1,5 +1,5 @@
 export default interface AccessTokenRecord {
-	id: number;
+	id: string;
 	name: string;
 	hash: string;
 	createdAt: string;

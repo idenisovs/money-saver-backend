@@ -9,7 +9,7 @@ const sql = `
 	where id = $id and userId = $userId
 `;
 
-export function getById(id: number, user: User): Promise<AccessTokenRecord | undefined> {
+export function getById(id: string, user: User): Promise<AccessTokenRecord | undefined> {
 	return new Promise((resolve, reject) => {
 		const params = {
 			$id: id,

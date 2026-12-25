@@ -43,12 +43,13 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 		`,
 		accessTokens: `
 			create table access_tokens (
-				id INTEGER primary key autoincrement,
+				id TEXT not null primary key,
 				name TEXT not null,
 				hash TEXT not null unique,
 				userId INTEGER not null references users (id) on delete cascade,
-				createdAt DATETIME not null default (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
-				lastAccessedAt DATETIME
+				createdAt DATETIME not null,
+				lastAccessedAt DATETIME,
+				unique (name, userId)
 			);
 		`,
 		createUser: `

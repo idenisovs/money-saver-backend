@@ -104,7 +104,7 @@ The handler generates a random token and stores its SHA-256 hash with the name a
 
 ```json
 {
-  "id": 1,
+  "id": "01a2ad87-5c73-7996-9e99-049c642d3504",
   "token": "<access-token>"
 }
 ```
