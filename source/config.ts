@@ -25,7 +25,7 @@ const config = {
     VERBOSE: argv.verbose ?? false,
     DEBUG: argv.debug ?? false,
     TRACE: argv.trace ?? false,
-    LOGGING: readEnvVar('LOGGING', String),
+    LOGLEVEL: readEnvVar('LOGLEVEL', String),
     SESSION_KEY: readEnvVar('SESSION_KEY', String),
     MEMCACHED_KEY: readEnvVar('MEMCACHED_KEY', String),
 };

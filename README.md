@@ -13,7 +13,7 @@ This repository contains the source code and supporting materials for the backen
 2. Navigate to `target` directory and set the values within `.env` file:
     - `PORT` — e.g. `9001`;
     - `DATABASE` — path to the **SQLite3** database file, e.g. `/var/databases/money_saver.db`
-    - `LOGGING` — one of the log levels supported by [log4js](https://github.com/log4js-node/log4js-node), such as `INFO`, `DEBUG`, or `TRACE`
+    - `LOGLEVEL` — one of the log levels supported by [log4js](https://github.com/log4js-node/log4js-node), such as `INFO`, `DEBUG`, or `TRACE`
     - `MEMCACHED` — set to **false** if you want just try and launch the Money Saver
     - `SESSION_KEY` - secret key used to sign the session ID cookie
     - `MEMCACHED_KEY` — secret key for **Memcached** session storage (if in use)
@@ -48,7 +48,7 @@ The `.env` file supports following options:
 - `PORT` — port the server listens on, e.g. `9001`
 - `HOST` — host the server binds to, e.g. `localhost` (default: `localhost`)
 - `DATABASE` — path to the **SQLite3** database file, e.g. `/var/databases/finance.db`
-- `LOGGING` — one of the log levels supported by [log4js](https://github.com/log4js-node/log4js-node), such as `INFO`, `DEBUG`, or `TRACE`
+- `LOGLEVEL` — one of the log levels supported by [log4js](https://github.com/log4js-node/log4js-node), such as `INFO`, `DEBUG`, or `TRACE`
 - `SESSION_KEY` — secret key for user session storage
     - This is the secret used to sign the session ID cookie
     - Using a secret that cannot be guessed will reduce the ability to hijack a session

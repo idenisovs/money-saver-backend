@@ -11,7 +11,7 @@
     "build:watch": "npm run build -- --watch",
     "deploy:setup": "pm2 deploy production setup",
     "deploy:update": "pm2 deploy production update",
-    "start": "node target/daemon.js",
+    "start": "node --watch --env-file=target/.env target/daemon.js",
     "clean": "rm -frv target/api target/bl target/dal target/shared target/support target/tests target/daemon*",
     "keys": "sed -i -e \"/MEMCACHED_KEY/s/<.*>/$(uuidgen)/\" -e \"/SESSION_KEY/s/<.*>/$(uuidgen)/\" target/.env"
   },
