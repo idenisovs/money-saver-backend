@@ -67,6 +67,6 @@
   },
   "allowScripts": {
     "sqlite3@6.0.1": true,
-    "argon2@0.45.2": true
+    "argon2@0.45.3": true
   }
 }
