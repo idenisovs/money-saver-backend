@@ -1,0 +1,2 @@
+GET http://localhost:9001/api/health
+Accept: application/json
