@@ -13,13 +13,15 @@ const sql = `
 	order by date, createdAt
 `;
 
-export function getByDate(date: string, user: User): Promise<Payment[]> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$date: date,
-			$userId: user.id,
-		};
+export async function getByDate(date: string, user: User): Promise<Payment[]> {
+	const { promise, resolve, reject } = Promise.withResolvers<Payment[]>();
 
-		db.all(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
-	});
+	const params = {
+		$date: date,
+		$userId: user.id,
+	};
+
+	db.all(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
+
+	return promise;
 }

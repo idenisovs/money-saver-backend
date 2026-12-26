@@ -10,12 +10,14 @@ const sql = `
 	order by name
 `;
 
-export function getAll(user: User): Promise<AccessTokenRecord[]> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$userId: user.id,
-		};
+export async function getAll(user: User): Promise<AccessTokenRecord[]> {
+	const { promise, resolve, reject } = Promise.withResolvers<AccessTokenRecord[]>();
 
-		db.all(sql, params, done<AccessTokenRecord[]>(resolve, reject));
-	});
+	const params = {
+		$userId: user.id,
+	};
+
+	db.all(sql, params, done<AccessTokenRecord[]>(resolve, reject));
+
+	return promise;
 }

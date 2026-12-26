@@ -15,18 +15,20 @@ const sql = `
 	where id = $id
 `;
 
-export function saveProperties(properties: Properties, user: User): Promise<void> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: user.id,
-			$hash: properties.password.hash,
-			$email: properties.email,
-			$timezone: properties.timezone,
-			$language: properties.language,
-		};
+export async function saveProperties(properties: Properties, user: User): Promise<void> {
+	const { promise, resolve, reject } = Promise.withResolvers<void>();
 
-		log.trace(params);
+	const params = {
+		$id: user.id,
+		$hash: properties.password.hash,
+		$email: properties.email,
+		$timezone: properties.timezone,
+		$language: properties.language,
+	};
 
-		db.run(sql, params, done<void>(resolve, reject));
-	});
+	log.trace(params);
+
+	db.run(sql, params, done<void>(resolve, reject));
+
+	return promise;
 }

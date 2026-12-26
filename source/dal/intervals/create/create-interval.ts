@@ -10,30 +10,32 @@ const sql = `
 	values ($start, $end, $sum, $userId, $latest)
 `;
 
-export default function createInterval(interval: Interval, user: User): Promise<number> {
-	return new Promise((resolve, reject) => {
-		log.debug('Inserting new interval!');
+export default async function createInterval(interval: Interval, user: User): Promise<number> {
+	const { promise, resolve, reject } = Promise.withResolvers<number>();
 
-		const params = {
-			$start: interval.start,
-			$end: interval.end,
-			$sum: interval.sum,
-			$userId: user.id,
-			$latest: 1,
-		};
+	log.debug('Inserting new interval!');
 
-		log.trace(params);
+	const params = {
+		$start: interval.start,
+		$end: interval.end,
+		$sum: interval.sum,
+		$userId: user.id,
+		$latest: 1,
+	};
 
-		db.run(sql, params, done);
+	log.trace(params);
 
-		function done(this: RunResult, err: Error) {
-			if (err) {
-				log.error(err);
-				reject(err);
-			} else {
-				log.debug('Interval inserted!');
-				resolve(this.lastID);
-			}
+	db.run(sql, params, done);
+
+	return promise;
+
+	function done(this: RunResult, err: Error) {
+		if (err) {
+			log.error(err);
+			return reject(err);
 		}
-	});
+
+		log.debug('Interval inserted!');
+		resolve(this.lastID);
+	}
 }

@@ -9,21 +9,23 @@ const sql = `
 		and userId = $userId
 `;
 
-export function deleteByInterval(interval: Interval, user: User): Promise<number> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$start: interval.start,
-			$end: interval.end,
-			$userId: user.id,
-		};
+export async function deleteByInterval(interval: Interval, user: User): Promise<number> {
+	const { promise, resolve, reject } = Promise.withResolvers<number>();
 
-		db.run(sql, params, done);
+	const params = {
+		$start: interval.start,
+		$end: interval.end,
+		$userId: user.id,
+	};
 
-		function done(this: RunResult, err: Error) {
-			if (err) {
-				return reject(err);
-			}
-			resolve(this.changes);
+	db.run(sql, params, done);
+
+	return promise;
+
+	function done(this: RunResult, err: Error) {
+		if (err) {
+			return reject(err);
 		}
-	});
+		resolve(this.changes);
+	}
 }

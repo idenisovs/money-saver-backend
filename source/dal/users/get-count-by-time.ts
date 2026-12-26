@@ -13,6 +13,7 @@ export default async function getUsersCountByTime(last31dayDate: Date): Promise<
 	const params = {
 		$last31dayDate: last31dayDate.toISOString(),
 	};
+
 	const { promise, resolve, reject } = Promise.withResolvers<UserCount>();
 
 	db.get(sql, params, done<UserCount>(resolve, reject));

@@ -12,13 +12,15 @@ const sql = `
 		and userId = $userId
 `;
 
-export function getById(paymentId: number, user: User): Promise<Payment> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: paymentId,
-			$userId: user.id,
-		};
+export async function getById(paymentId: number, user: User): Promise<Payment> {
+	const { promise, resolve, reject } = Promise.withResolvers<Payment>();
 
-		db.get(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
-	});
+	const params = {
+		$id: paymentId,
+		$userId: user.id,
+	};
+
+	db.get(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
+
+	return promise;
 }

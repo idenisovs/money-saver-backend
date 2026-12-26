@@ -18,12 +18,14 @@ const sql = `
 export async function getById(intervalId: number, user: User): Promise<Interval> {
 	log.debug('Retrieving from database interval <%d> for user <%d>!', intervalId, user.id);
 
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: intervalId,
-			$userId: user.id,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<Interval>();
 
-		db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
-	});
+	const params = {
+		$id: intervalId,
+		$userId: user.id,
+	};
+
+	db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
+
+	return promise;
 }

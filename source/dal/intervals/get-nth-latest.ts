@@ -11,13 +11,15 @@ const sql = `
 	order by start desc limit $limit
 `;
 
-export function getNthLatest(limit: number, user: User): Promise<Interval> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$userId: user.id,
-			$limit: limit,
-		};
+export async function getNthLatest(limit: number, user: User): Promise<Interval> {
+	const { promise, resolve, reject } = Promise.withResolvers<Interval>();
 
-		db.all(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
-	});
+	const params = {
+		$userId: user.id,
+		$limit: limit,
+	};
+
+	db.all(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
+
+	return promise;
 }

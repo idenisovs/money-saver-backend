@@ -4,20 +4,22 @@ import done from '../../done';
 
 const log = log4js.getLogger('create-interval');
 
-export default function resetLatestInterval(userId: number): Promise<void> {
-	return new Promise((resolve, reject) => {
-		log.debug('Resetting latest field!');
+export default async function resetLatestInterval(userId: number): Promise<void> {
+	const { promise, resolve, reject } = Promise.withResolvers<void>();
 
-		const sql = `
-			update intervals
-			set latest = 0
-			where userId = $userId
-		`;
+	log.debug('Resetting latest field!');
 
-		const params = {
-			$userId: userId,
-		};
+	const sql = `
+		update intervals
+		set latest = 0
+		where userId = $userId
+	`;
 
-		db.run(sql, params, done(resolve, reject));
-	});
+	const params = {
+		$userId: userId,
+	};
+
+	db.run(sql, params, done(resolve, reject));
+
+	return promise;
 }

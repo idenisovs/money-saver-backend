@@ -15,6 +15,7 @@ export function getUserByName(username: string): Promise<User | undefined> {
 	log.debug('Requesting user %s...', username);
 
 	const { promise, resolve, reject } = Promise.withResolvers<User | undefined>();
+
 	const params = { $username: username };
 
 	db.get(sql, params, done<User>(resolve, reject));

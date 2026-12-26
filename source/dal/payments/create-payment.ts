@@ -10,17 +10,19 @@ const sql = `
 	values ($date, $sum, $userId)
 `;
 
-export function createPayment(payment: Payment, user: User): Promise<void> {
+export async function createPayment(payment: Payment, user: User): Promise<void> {
 	log.debug('Creating payment record with sum <%d> and user <%d>!', payment.sum, user.id);
 	log.trace(payment);
 
-	return new Promise((resolve, reject) => {
-		const params = {
-			$date: payment.date,
-			$sum: payment.sum,
-			$userId: user.id,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<void>();
 
-		return db.run(sql, params, done(resolve, reject));
-	});
+	const params = {
+		$date: payment.date,
+		$sum: payment.sum,
+		$userId: user.id,
+	};
+
+	db.run(sql, params, done(resolve, reject));
+
+	return promise;
 }

@@ -16,6 +16,7 @@ export function getByHashedAccessToken(hash: string): Promise<User | undefined> 
 	log.debug('Requesting user by the hashed token!');
 
 	const { promise, resolve, reject } = Promise.withResolvers<User | undefined>();
+
 	const params = { $hash: hash };
 
 	db.get(sql, params, done<User>(resolve, reject));

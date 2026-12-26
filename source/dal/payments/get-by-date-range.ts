@@ -18,14 +18,16 @@ type DataRange = {
 	till: string
 };
 
-export function getByDateRange(range: DataRange, user: User): Promise<Payment[]> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$from: range.from,
-			$till: range.till,
-			$userId: user.id,
-		};
+export async function getByDateRange(range: DataRange, user: User): Promise<Payment[]> {
+	const { promise, resolve, reject } = Promise.withResolvers<Payment[]>();
 
-		db.all(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
-	});
+	const params = {
+		$from: range.from,
+		$till: range.till,
+		$userId: user.id,
+	};
+
+	db.all(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
+
+	return promise;
 }

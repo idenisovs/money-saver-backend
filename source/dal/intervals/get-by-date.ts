@@ -17,13 +17,15 @@ type IntervalQuery = {
   date: string
 };
 
-export function getByDate(interval: IntervalQuery, user: User): Promise<Interval> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$date: interval.date,
-			$userId: user.id,
-		};
+export async function getByDate(interval: IntervalQuery, user: User): Promise<Interval> {
+	const { promise, resolve, reject } = Promise.withResolvers<Interval>();
 
-		db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
-	});
+	const params = {
+		$date: interval.date,
+		$userId: user.id,
+	};
+
+	db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
+
+	return promise;
 }

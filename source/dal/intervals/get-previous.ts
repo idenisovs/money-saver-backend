@@ -16,17 +16,19 @@ const sql = `
 	order by start desc limit 1
 `;
 
-export function getPrevious(interval: Interval, user: User): Promise<Interval | null> {
+export async function getPrevious(interval: Interval, user: User): Promise<Interval | null> {
 	log.debug('Retrieving interval previous to interval <%d> from user <%d>!', interval.id, user.id);
 
-	return new Promise((resolve, reject) => {
-		const props = {
-			$date: interval.start,
-			$userId: user.id,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<Interval | null>();
 
-		log.trace(props);
+	const params = {
+		$date: interval.start,
+		$userId: user.id,
+	};
 
-		db.get(sql, props, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
-	});
+	log.trace(params);
+
+	db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
+
+	return promise;
 }

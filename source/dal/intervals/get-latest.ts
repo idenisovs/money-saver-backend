@@ -14,14 +14,16 @@ const sql = `
 	order by start desc limit 1
 `;
 
-export function getLatestInterval(user: User): Promise<Interval> {
-	return new Promise((resolve, reject) => {
-		log.debug('Retrieving latest interval from database!');
+export async function getLatestInterval(user: User): Promise<Interval> {
+	const { promise, resolve, reject } = Promise.withResolvers<Interval>();
 
-		const params = {
-			$userId: user.id,
-		};
+	log.debug('Retrieving latest interval from database!');
 
-		db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
-	});
+	const params = {
+		$userId: user.id,
+	};
+
+	db.get(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
+
+	return promise;
 }

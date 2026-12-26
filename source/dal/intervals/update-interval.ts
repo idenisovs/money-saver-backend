@@ -19,21 +19,23 @@ const sql = `
 		and userId = $userId
 `;
 
-export function updateInterval(interval: Interval, user: User): Promise<void> {
-	return new Promise((resolve, reject) => {
-		log.debug('Updating interval record in database!');
+export async function updateInterval(interval: Interval, user: User): Promise<void> {
+	const { promise, resolve, reject } = Promise.withResolvers<void>();
 
-		const params = {
-			$id: interval.id,
-			$userId: user.id,
-			$sum: interval.sum,
-			$start: interval.start,
-			$end: interval.end,
-			$latest: interval.latest
-		};
+	log.debug('Updating interval record in database!');
 
-		log.trace(params);
+	const params = {
+		$id: interval.id,
+		$userId: user.id,
+		$sum: interval.sum,
+		$start: interval.start,
+		$end: interval.end,
+		$latest: interval.latest
+	};
 
-		db.run(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
-	});
+	log.trace(params);
+
+	db.run(sql, params, done<IntervalRecord, Interval>(resolve, reject, intervalMapper));
+
+	return promise;
 }

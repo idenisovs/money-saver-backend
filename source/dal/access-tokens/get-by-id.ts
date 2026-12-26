@@ -9,13 +9,15 @@ const sql = `
 	where id = $id and userId = $userId
 `;
 
-export function getById(id: string, user: User): Promise<AccessTokenRecord | undefined> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: id,
-			$userId: user.id,
-		};
+export async function getById(id: string, user: User): Promise<AccessTokenRecord | undefined> {
+	const { promise, resolve, reject } = Promise.withResolvers<AccessTokenRecord | undefined>();
 
-		db.get(sql, params, done<AccessTokenRecord>(resolve, reject));
-	});
+	const params = {
+		$id: id,
+		$userId: user.id,
+	};
+
+	db.get(sql, params, done<AccessTokenRecord>(resolve, reject));
+
+	return promise;
 }

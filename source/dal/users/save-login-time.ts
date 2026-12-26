@@ -11,6 +11,7 @@ const sql = `
 
 export function saveLoginTime(user: User): Promise<void> {
 	const { promise, resolve, reject } = Promise.withResolvers<void>();
+
 	const params = {
 		$userId: user.id,
 	};

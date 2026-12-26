@@ -10,6 +10,7 @@ const sql = `
 
 export function getById(userId: number): Promise<User> {
 	const { promise, resolve, reject } = Promise.withResolvers<User>();
+
 	const params = {
 		$id: userId,
 	};

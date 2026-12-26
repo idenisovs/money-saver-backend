@@ -60,32 +60,34 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 		`,
 	};
 
-	return new Promise((resolve) => {
-		log.debug('Creating schemas...');
+	const { promise, resolve } = Promise.withResolvers<void>();
 
-		db.serialize(executeSQL);
+	log.debug('Creating schemas...');
 
-		function executeSQL() {
-			db.run(sql.users, check);
-			db.run(sql.intervals, check);
-			db.run(sql.payments, check);
-			db.run(sql.accessTokens, check);
-			db.run(sql.createUser, done);
+	db.serialize(executeSQL);
+
+	return promise;
+
+	function executeSQL() {
+		db.run(sql.users, check);
+		db.run(sql.intervals, check);
+		db.run(sql.payments, check);
+		db.run(sql.accessTokens, check);
+		db.run(sql.createUser, done);
+	}
+
+	function check(err: Error) {
+		if (err) {
+			log.error(err);
+			process.exit(1);
 		}
+	}
 
-		function check(err: Error) {
-			if (err) {
-				log.error(err);
-				process.exit(1);
-			}
-		}
+	function done(err: Error) {
+		check(err);
 
-		function done(err: Error) {
-			check(err);
+		log.debug('Schemas created!');
 
-			log.debug('Schemas created!');
-
-			resolve();
-		}
-	});
+		resolve();
+	}
 }

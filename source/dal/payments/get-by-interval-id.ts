@@ -14,13 +14,15 @@ const sql = `
 	group by date
 `;
 
-export function getByIntervalId(intervalId: number, user: User): Promise<Payment[]> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: intervalId,
-			$userId: user.id,
-		};
+export async function getByIntervalId(intervalId: number, user: User): Promise<Payment[]> {
+	const { promise, resolve, reject } = Promise.withResolvers<Payment[]>();
 
-		db.all(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
-	});
+	const params = {
+		$id: intervalId,
+		$userId: user.id,
+	};
+
+	db.all(sql, params, done<PaymentRecord, Payment>(resolve, reject, paymentMapper));
+
+	return promise;
 }

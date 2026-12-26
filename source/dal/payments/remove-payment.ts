@@ -12,23 +12,25 @@ const sql = `
 		and userId = $userId
 `;
 
-export function removePayment(payment: Payment, user: User): Promise<number> {
+export async function removePayment(payment: Payment, user: User): Promise<number> {
 	log.debug('Removing payment <%d> from user <%d>!', payment.id, user.id);
 
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: payment.id,
-			$userId: user.id,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<number>();
 
-		db.run(sql, params, done);
+	const params = {
+		$id: payment.id,
+		$userId: user.id,
+	};
 
-		function done(this: RunResult, err: Error) {
-			if (err) {
-				reject(err);
-			} else {
-				resolve(this.changes);
-			}
+	db.run(sql, params, done);
+
+	return promise;
+
+	function done(this: RunResult, err: Error) {
+		if (err) {
+			return reject(err);
 		}
-	});
+
+		resolve(this.changes);
+	}
 }

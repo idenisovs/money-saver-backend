@@ -8,21 +8,25 @@ const sql = `
 	values ($id, $name, $hash, $userId, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 `;
 
-export function create(accessToken: Pick<AccessTokenRecord, 'name' | 'hash'>, user: User): Promise<string> {
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: randomUUIDv7(),
-			$name: accessToken.name,
-			$hash: accessToken.hash,
-			$userId: user.id,
-		};
+export async function create(accessToken: Pick<AccessTokenRecord, 'name' | 'hash'>, user: User): Promise<string> {
+	const { promise, resolve, reject } = Promise.withResolvers<string>();
 
-		db.run(sql, params, function onInsert(err: Error | null) {
-			if (err) {
-				return reject(err);
-			}
+	const params = {
+		$id: randomUUIDv7(),
+		$name: accessToken.name,
+		$hash: accessToken.hash,
+		$userId: user.id,
+	};
 
-			resolve(params.$id);
-		});
-	});
+	db.run(sql, params, done);
+
+	return promise;
+
+	function done(err: Error | null) {
+		if (err) {
+			return reject(err);
+		}
+
+		resolve(params.$id);
+	}
 }

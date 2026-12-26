@@ -13,17 +13,19 @@ const sql = `
 		and userId = $userId
 `;
 
-export function updatePayment(payment: Payment, user: User): Promise<void> {
+export async function updatePayment(payment: Payment, user: User): Promise<void> {
 	log.debug('Updating payment <%d> with sum <%d> from user <%d>!', payment.id, payment.sum, user.id);
 	log.trace(payment);
 
-	return new Promise((resolve, reject) => {
-		const params = {
-			$id: payment.id,
-			$sum: payment.sum,
-			$userId: user.id,
-		};
+	const { promise, resolve, reject } = Promise.withResolvers<void>();
 
-		db.run(sql, params, done<void>(resolve, reject));
-	});
+	const params = {
+		$id: payment.id,
+		$sum: payment.sum,
+		$userId: user.id,
+	};
+
+	db.run(sql, params, done<void>(resolve, reject));
+
+	return promise;
 }

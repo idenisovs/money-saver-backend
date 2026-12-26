@@ -6,18 +6,20 @@ const sql = `
 	where hash = $tokenHash
 `;
 
-export function tokenExists(tokenHash: string): Promise<boolean> {
-	return new Promise((resolve, reject) => {
-		const params = { $tokenHash: tokenHash };
+export async function tokenExists(tokenHash: string): Promise<boolean> {
+	const { promise, resolve, reject } = Promise.withResolvers<boolean>();
 
-		db.get(sql, params, done);
+	const params = { $tokenHash: tokenHash };
 
-		function done(err: Error | null, row?: unknown) {
-			if (err) {
-				return reject(err);
-			}
+	db.get(sql, params, done);
 
-			resolve(row !== undefined);
+	return promise;
+
+	function done(err: Error | null, row?: unknown) {
+		if (err) {
+			return reject(err);
 		}
-	});
+
+		resolve(row !== undefined);
+	}
 }
