@@ -4,7 +4,7 @@ import done from '../done';
 import AccessTokenRecord from './access-token-record';
 
 const sql = `
-	select id, name, hash, createdAt, lastAccessedAt
+	select id, name, substr(hash, 1, 8) || '...' as hash, createdAt, lastAccessedAt
 	from access_tokens
 	where userId = $userId
 	order by name
