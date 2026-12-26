@@ -1,7 +1,12 @@
 # Project instructions
 
+## Scope of changes
+
+- Keep changes strictly within the user's request. Do not add files or tests unless the user asks for them.
+
 ## Code readability
 
+- In TypeScript and JavaScript files, order all function definitions from top to bottom in call order. If A calls B and B calls C, define them in the order A → B → C.
 - Keep nesting shallow. Use early returns for error cases and give intermediate values descriptive names when a call would otherwise contain another call or a multiline object literal.
 - Separate control-flow blocks such as `if`/`else`, `try`/`catch`/`finally`, loops, and `switch` statements from surrounding code with a blank line before and after each complete block when adjacent code exists. Keep related clauses within the same block together.
 - Define named types separately for structured data such as database rows. For example, the DAL `properties` module defines `PropertiesRecord` in [properties-record.ts](source/dal/properties/properties-record.ts).
