@@ -4,7 +4,7 @@ import log4js from 'log4js';
 
 import { User } from '../../shared';
 import bl from '../../bl';
-import ItemNotFoundError from '../../support/errors/item-not-found';
+import ItemNotFoundError from '../../support/errors/item-not-found-error';
 
 const log = log4js.getLogger('get-previous-interval');
 
