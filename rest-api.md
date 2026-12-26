@@ -8,3 +8,23 @@
     * `Content-Type: application/json` 
     * `{ "username": "aaa", "password": "bbb" }`
 
+
+## Files
+
+Apply `database/2026-12-26-01-files.sql` once to the SQLite database. Set
+`FILES_PATH` to a persistent private directory outside the web root.
+The default is `target/uploads`, alongside `target/daemon.js`. Preserve this directory across deployments.
+Back up this directory alongside SQLite.
+
+All operations require session or bearer authentication. Only the owner can
+read or delete a file. Missing files and files owned by another user return 404.
+
+* `POST /api/files` accepts one file of any type up to 10 MiB.
+  Send `multipart/form-data` with a single field named `file`.
+  The server stores the filename and media type from the file part.
+  Success returns 201, a Location header and JSON containing `id`,
+  `originalName`, `mimeType`, `size` in bytes and `createdAt` in UTC.
+  Missing, empty or multiple files return 400. Oversized files return 413.
+* `GET /api/files/:id` downloads the original bytes as an attachment with
+  type `application/octet-stream`.
+* `DELETE /api/files/:id` removes the file and its metadata and returns 204.

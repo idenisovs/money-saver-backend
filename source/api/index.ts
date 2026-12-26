@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import log4js from 'log4js';
 
+import filesApi from './files';
 import intervalsApi from './intervals';
 import paymentsApi from './payments';
 import authApi from './auth';
@@ -30,6 +31,7 @@ api.use('/summary', auth, summaryApi);
 api.use('/properties', userAuth, propertiesApi);
 api.use('/timezones', timezonesApi);
 api.use('/users', usersApi);
+api.use('/files', auth, filesApi);
 
 log.debug('API module is up!');
 

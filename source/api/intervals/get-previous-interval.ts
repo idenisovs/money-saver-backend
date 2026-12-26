@@ -4,7 +4,7 @@ import log4js from 'log4js';
 
 import { User } from '../../shared';
 import bl from '../../bl';
-import ItemNotFoundError from '../../support/errors/item-not-found-error';
+import NotFoundError from '../../support/errors/not-found-error';
 
 const log = log4js.getLogger('get-previous-interval');
 
@@ -27,7 +27,7 @@ export default async function getPreviousInterval(req: Request, res: Response) {
 	} catch (err) {
 		log.error(err);
 
-		if (err instanceof ItemNotFoundError) {
+		if (err instanceof NotFoundError) {
 			res.status(states.NOT_FOUND).json({
 				message: err.message,
 			});

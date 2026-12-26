@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+
 import argv from './support/argv';
 
 type ConvertFn<T> = (value: string) => T;
@@ -20,6 +22,7 @@ const config = {
     PORT: argv.port ?? readEnvVar('PORT', Number) ?? 9001,
     HOST: argv.host ?? readEnvVar('HOST', String) ?? 'localhost',
     DATABASE: argv.database ?? readEnvVar('DATABASE', String),
+    FILES_PATH: process.env.FILES_PATH || join(__dirname, 'uploads'),
     MEMCACHED: argv.memcached ?? readEnvVar('MEMCACHED', toBoolean) ?? false,
     TESTABLE: argv.testable ?? readEnvVar('DATABASE_MODE', toBoolean) ?? false,
     VERBOSE: argv.verbose ?? false,

@@ -41,6 +41,16 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 				userId TEXT references users (id) on delete cascade not null on conflict rollback
 			);
 		`,
+		files: `
+			create table files (
+				id text primary key not null,
+				userId integer not null references users (id) on delete restrict,
+				originalName text,
+				mimeType text not null,
+				size integer not null,
+				createdAt datetime not null
+			);
+		`,
 		accessTokens: `
 			create table access_tokens (
 				id TEXT not null primary key,
@@ -73,6 +83,7 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 		db.run(sql.intervals, check);
 		db.run(sql.payments, check);
 		db.run(sql.accessTokens, check);
+		db.run(sql.files, check);
 		db.run(sql.createUser, done);
 	}
 
