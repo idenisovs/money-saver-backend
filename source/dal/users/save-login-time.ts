@@ -3,6 +3,7 @@ import done from '../done';
 
 const db = require('../db').default;
 
+// noinspection SqlSignature
 const sql = `
 	update users
 	set last = strftime("%s") * 1000
