@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises';
-import { getFile } from './get-file';
+import { getFileMetadata } from './get-file-metadata';
 import { User } from '../../shared';
 import NotFoundError from '../../support/errors/not-found-error';
 import filePath from './file-path';
 
 export async function downloadFile(user: User, id: string) {
-	const file = await getFile(user, id);
+	const file = await getFileMetadata(user, id);
 	const path = filePath(file);
 
 	try {

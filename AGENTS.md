@@ -3,6 +3,7 @@
 ## Scope of changes
 
 - Keep changes strictly within the user's request. Do not add files or tests unless the user asks for them.
+- Use `git mv` to move or rename tracked files.
 
 ## Code readability
 

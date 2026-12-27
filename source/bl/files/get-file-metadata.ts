@@ -2,7 +2,7 @@ import dal from '../../dal';
 import { User } from '../../shared';
 import NotFoundError from '../../support/errors/not-found-error';
 
-export async function getFile(user: User, id: string) {
+export async function getFileMetadata(user: User, id: string) {
 	const file = await dal.files.getById(id, user);
 
 	if (!file) {

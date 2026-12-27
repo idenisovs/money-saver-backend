@@ -1,25 +1,19 @@
-import { NextFunction, Request, Response } from 'express';
-import multer from 'multer';
+import { Request, Response } from 'express';
 
-const options = {
-	defParamCharset: 'utf8',
-	limits: { files: 1, fields: 0, fileSize: 10 * 1024 * 1024 },
-};
+import bl from '../../bl';
+import { User } from '../../shared';
 
-const upload = multer(options).single('file');
+export default async function uploadFile(req: Request, res: Response) {
+	const upload = req.file;
 
-export default function uploadFile(req: Request, res: Response, next: NextFunction) {
-	upload(req, res, completeUpload);
-
-	function completeUpload(error?: unknown) {
-		if (!error) {
-			return next();
-		}
-
-		if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
-			return res.sendStatus(413);
-		}
-
-		res.sendStatus(400);
+	if (!upload?.size) {
+		return res.sendStatus(400);
 	}
+
+	const user = req.user as User;
+	const { buffer, mimetype, originalname } = upload;
+
+	const file = await bl.files.create(user, buffer, mimetype, originalname);
+
+	res.location('/api/files/' + file.id).status(201).json(file);
 }
