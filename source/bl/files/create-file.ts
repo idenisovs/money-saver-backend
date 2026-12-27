@@ -1,5 +1,5 @@
 import { FileMetadata } from '../../dal/files/file-metadata';
-import { randomUUID } from 'node:crypto';
+import { hash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import config from '../../config';
 import dal from '../../dal';
@@ -12,11 +12,14 @@ export async function createFile(
 	mimeType: string,
 	originalName: string | null = null,
 ) {
+	const checksum = hash('sha256', data, 'hex');
+
 	const file: FileMetadata = {
 		id: randomUUID(),
 		originalName,
 		mimeType,
 		size: data.length,
+		checksum,
 		createdAt: new Date().toISOString(),
 	};
 

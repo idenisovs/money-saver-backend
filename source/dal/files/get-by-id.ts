@@ -4,7 +4,7 @@ import db from '../db';
 import done from '../done';
 
 const sql = `
-	select id, originalName, mimeType, size, createdAt 
+	select id, originalName, mimeType, size, checksum, createdAt
 	from files
 	where id = $id and userId = $userId
 `;

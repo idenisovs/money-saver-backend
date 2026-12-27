@@ -4,8 +4,8 @@ import db from '../db';
 import done from '../done';
 
 const sql = `
-	insert into files (id, userId, originalName, mimeType, size, createdAt)
-	values ($id, $userId, $originalName, $mimeType, $size, $createdAt)
+	insert into files (id, userId, originalName, mimeType, size, checksum, createdAt)
+	values ($id, $userId, $originalName, $mimeType, $size, $checksum, $createdAt)
 `;
 
 export function createFile(file: FileMetadata, user: User): Promise<void> {
@@ -15,6 +15,7 @@ export function createFile(file: FileMetadata, user: User): Promise<void> {
 		$originalName: file.originalName,
 		$mimeType: file.mimeType,
 		$size: file.size,
+		$checksum: file.checksum,
 		$createdAt: file.createdAt,
 	};
 

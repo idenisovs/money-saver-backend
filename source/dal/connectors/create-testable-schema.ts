@@ -48,6 +48,7 @@ export default async function createTestableSchema(db: Database): Promise<void> 
 				originalName text,
 				mimeType text not null,
 				size integer not null,
+				checksum text,
 				createdAt datetime not null
 			);
 		`,

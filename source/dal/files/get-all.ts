@@ -4,7 +4,7 @@ import done from '../done';
 import { FileMetadata } from './file-metadata';
 
 const sql = `
-	select id, originalName, mimeType, size, createdAt
+	select id, originalName, mimeType, size, checksum, createdAt
 	from files
 	where userId = $userId
 	order by createdAt desc, id

@@ -3,5 +3,6 @@ export interface FileMetadata {
 	originalName: string | null;
 	mimeType: string;
 	size: number;
+	checksum: string | null;
 	createdAt: string;
 }

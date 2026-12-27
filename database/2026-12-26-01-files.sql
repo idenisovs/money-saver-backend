@@ -4,5 +4,6 @@ create table files (
     originalName text,
     mimeType text not null,
     size integer not null,
+    checksum text,
     createdAt datetime not null
 );
