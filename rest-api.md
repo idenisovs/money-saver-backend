@@ -28,6 +28,7 @@ read or delete a file. Missing files and files owned by another user return 404.
   Success returns 201, a Location header and JSON containing `id`,
   `originalName`, `mimeType`, `size` in bytes and `createdAt` in UTC.
   Missing, empty or multiple files return 400. Oversized files return 413.
-* `GET /api/files/:id` downloads the original bytes as an attachment with
+* `GET /api/files/:id` returns the metadata for one file as a JSON object.
+* `GET /api/files/:id/download` downloads the original bytes as an attachment with
   type `application/octet-stream`.
 * `DELETE /api/files/:id` removes the file and its metadata and returns 204.
