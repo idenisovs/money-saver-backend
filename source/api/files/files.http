@@ -1,6 +1,7 @@
 @token = OItFdrIjavTHsxXkTW82MWfj5NaX5ZLlCb0gjoFnCfY
 
 ### Upload MĀKOŅPŪCE receipt
+
 POST http://localhost:9001/api/files
 Authorization: Bearer {{token}}
 Content-Type: multipart/form-data; boundary=boundary
@@ -13,6 +14,7 @@ Content-Type: image/png
 --boundary--
 
 ### Upload MIGLAS KRŪZE receipt
+
 POST http://localhost:9001/api/files
 Authorization: Bearer {{token}}
 Content-Type: multipart/form-data; boundary=boundary
@@ -23,3 +25,9 @@ Content-Type: image/png
 
 < ./samples/miglas-kruze-receipt.png
 --boundary--
+
+### Read the files
+
+GET http://localhost:9001/api/files
+Authorization: Bearer {{token}}
+Accept: application/json

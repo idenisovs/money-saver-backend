@@ -19,6 +19,9 @@ Back up this directory alongside SQLite.
 All operations require session or bearer authentication. Only the owner can
 read or delete a file. Missing files and files owned by another user return 404.
 
+* `GET /api/files` returns the authenticated user’s file metadata, newest first.
+  Each entry contains `id`, `originalName`, `mimeType`, `size` and `createdAt`.
+  Users with no files receive `[]`.
 * `POST /api/files` accepts one file of any type up to 10 MiB.
   Send `multipart/form-data` with a single field named `file`.
   The server stores the filename and media type from the file part.

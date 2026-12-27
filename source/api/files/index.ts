@@ -1,6 +1,7 @@
 import { Router } from 'express';
 
 import createFile from './create-file';
+import getFiles from './get-files';
 import downloadFile from './download-file';
 import removeFile from './remove-file';
 import handleFileError from './handle-file-error';
@@ -8,6 +9,7 @@ import uploadFile from './upload-file';
 
 const files = Router();
 
+files.get('/', getFiles);
 files.post('/', uploadFile, createFile);
 files.get('/:id', downloadFile);
 files.delete('/:id', removeFile);
