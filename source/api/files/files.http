@@ -1,0 +1,25 @@
+@token = OItFdrIjavTHsxXkTW82MWfj5NaX5ZLlCb0gjoFnCfY
+
+### Upload MĀKOŅPŪCE receipt
+POST http://localhost:9001/api/files
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="makonpuce-receipt.png"
+Content-Type: image/png
+
+< ./samples/makonpuce-receipt.png
+--boundary--
+
+### Upload MIGLAS KRŪZE receipt
+POST http://localhost:9001/api/files
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="miglas-kruze-receipt.png"
+Content-Type: image/png
+
+< ./samples/miglas-kruze-receipt.png
+--boundary--
