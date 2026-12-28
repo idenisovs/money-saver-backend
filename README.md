@@ -7,6 +7,25 @@ This repository contains the source code and supporting materials for the backen
 - [Node.js and NPM](https://nodejs.org/en)
 - [Memcached](https://memcached.org/) *(optional)*
 
+## Get the Code
+
+This repository and its submodules use GitHub SSH URLs. Make sure your GitHub SSH access is configured before cloning or updating.
+
+### Clone
+
+```bash
+git clone --recurse-submodules git@github.com:idenisovs/money-saver-backend.git
+cd money-saver-backend
+```
+
+### Update
+
+From the repository root, run:
+
+```bash
+git pull --recurse-submodules
+```
+
 ## Setup
 
 1. Run `npm run setup`
