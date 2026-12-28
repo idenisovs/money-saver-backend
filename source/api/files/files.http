@@ -31,3 +31,9 @@ Content-Type: image/png
 GET http://localhost:9001/api/files
 Authorization: Bearer {{token}}
 Accept: application/json
+
+### Remove the file
+
+DELETE http://localhost:9001/api/files/2109b871-e28e-444b-82f7-3f5fbaa0ce40
+Authorization: Bearer {{token}}
+Accept: application/json

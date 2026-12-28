@@ -1,5 +1,4 @@
-import { FileMetadata } from './file-metadata';
-import { User } from '../../shared';
+import type { FileMetadata, User } from '../../shared';
 import db from '../db';
 import done from '../done';
 

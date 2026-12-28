@@ -1,7 +1,6 @@
-import { User } from '../../shared';
+import type { FileMetadata, User } from '../../shared';
 import db from '../db';
 import done from '../done';
-import { FileMetadata } from './file-metadata';
 
 const sql = `
 	select id, originalName, mimeType, size, checksum, createdAt

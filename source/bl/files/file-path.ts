@@ -1,6 +1,6 @@
-import { FileMetadata } from '../../dal/files/file-metadata';
 import { join } from 'node:path';
 import config from '../../config';
+import type { FileMetadata } from '../../shared';
 
 export default function filePath(file: FileMetadata) {
 	const extensions: Record<string, string> = { 'image/png': '.png', 'image/jpeg': '.jpg' };

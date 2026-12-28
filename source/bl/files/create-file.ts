@@ -1,9 +1,8 @@
-import { FileMetadata } from '../../dal/files/file-metadata';
 import { hash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import config from '../../config';
 import dal from '../../dal';
-import { User } from '../../shared';
+import type { FileMetadata, User } from '../../shared';
 import filePath from './file-path';
 
 export async function createFile(

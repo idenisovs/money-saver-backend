@@ -1,20 +1,20 @@
 import { unlink } from 'node:fs/promises';
 
 import dal from '../../dal';
-import { User } from '../../shared';
+import type { RemoveFileResponse, User } from '../../shared';
 import NotFoundError from '../../support/errors/not-found-error';
 import filePath from './file-path';
 
-export async function removeFile(user: User, id: string) {
-	const file = await dal.files.getById(id, user);
+export async function removeFile(user: User, fileId: string): Promise<RemoveFileResponse> {
+	const existingFile = await dal.files.getById(fileId, user);
 
-	if (!file) {
+	if (!existingFile) {
 		throw new NotFoundError('File not found.');
 	}
 
-	await dal.files.remove(id, user);
+	await dal.files.remove(fileId, user);
 
-	const path = filePath(file);
+	const path = filePath(existingFile);
 
 	try {
 		await unlink(path);
@@ -26,5 +26,8 @@ export async function removeFile(user: User, id: string) {
 		throw error;
 	}
 
-	return true;
+	return {
+		message: 'ok',
+		file: existingFile
+	};
 }
